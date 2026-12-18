@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewline — Multi-Agent Research &amp; Briefing</title>
+<meta name="description" content="Crewline coordinates five AI agents — Planner, parallel Scouts, Analyst, Verifier, Editor — to research a question and produce a cited, verified brief. Runs in your browser; bring your own LLM key or run key-free.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⬢</span>
+    <div>
+      <h1>Crewline</h1>
+      <p>Multi-agent research &amp; briefing system</p>
+    </div>
+  </div>
+  <a class="repo-link" href="https://github.com/chenhuiyu/crewline" target="_blank" rel="noopener">GitHub repo ↗</a>
+</header>
+
+<main>
+  <section class="panel ask">
+    <label for="question">Ask the crew a research question</label>
+    <div class="ask-row">
+      <input id="question" type="text" autocomplete="off"
+             value="How are multi-agent AI systems used in enterprise operations, and what are their main reliability challenges?">
+      <button id="run" type="button">Run crew</button>
+    </div>
+    <div class="samples">
+      <span>Try:</span>
+      <button type="button" class="chip" data-q="What is retrieval-augmented generation and where does it fail in production?">RAG in production</button>
+      <button type="button" class="chip" data-q="How does the Singapore carbon tax work and who pays it?">Singapore carbon tax</button>
+      <button type="button" class="chip" data-q="What are solid-state batteries and how close are they to mass production?">Solid-state batteries</button>
+    </div>
+    <details class="keybox">
+      <summary>Optional: bring your own LLM key (upgrades Planner &amp; Analyst)</summary>
+      <div class="key-row">
+        <select id="provider" aria-label="LLM provider">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI-compatible</option>
+        </select>
+        <input id="apikey" type="password" placeholder="API key — stored only in your browser" autocomplete="off">
+        <input id="model" type="text" placeholder="Model (optional)" autocomplete="off">
+      </div>
+      <p class="hint">No key? The crew still runs end-to-end in deterministic mode: template planning,
+      live web tools, extractive analysis, claim verification. Your key is sent only to the provider you choose.</p>
+    </details>
+  </section>
+
+  <section class="crew" id="crew" aria-label="Agent crew status"></section>
+
+  <section class="grid">
+    <div class="panel trace-panel">
+      <h2>Execution trace</h2>
+      <ol id="trace" class="trace"></ol>
+      <p id="trace-empty" class="hint">Run the crew to see every agent step, tool call, retry and guardrail decision.</p>
+    </div>
+    <div class="panel brief-panel">
+      <h2>Brief</h2>
+      <div id="metrics" class="metrics" hidden></div>
+      <article id="brief" class="brief">
+        <p class="hint">The Editor agent's cited, verified brief will appear here.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel how">
+    <h2>How it works</h2>
+    <ol class="how-list">
+      <li><strong>Planner</strong> decomposes your question into 3–5 sub-questions with search queries.</li>
+      <li><strong>Scouts</strong> run in parallel (concurrency-capped), calling live tools — Wikipedia and
+        DuckDuckGo — with per-call timeouts, retry/backoff, a circuit breaker and a hard budget.</li>
+      <li><strong>Analyst</strong> drafts findings that must cite numbered evidence; output is schema-validated.</li>
+      <li><strong>Verifier</strong> checks every claim against its cited sources and drops unsupported ones
+        (one repair round if too many fail).</li>
+      <li><strong>Editor</strong> assembles the brief with sources and a run report.</li>
+    </ol>
+    <p class="hint">Architecture, guardrails and failure handling are documented in the
+      <a href="https://github.com/chenhuiyu/crewline#readme" target="_blank" rel="noopener">README</a>.
+      The same pipeline runs from the terminal: <code>node cli.mjs "your question"</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Crewline · built for the Zyrelyx Global AI Hackathon (Dec 2026) · MIT license ·
+     evidence from Wikipedia &amp; DuckDuckGo public APIs</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
