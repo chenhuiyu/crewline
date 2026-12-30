@@ -1,5 +1,7 @@
 # Crewline — Multi-Agent Research & Briefing System
 
+[![License](https://img.shields.io/github/license/chenhuiyu/crewline)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/chenhuiyu/crewline)](https://github.com/chenhuiyu/crewline/commits) [![Stars](https://img.shields.io/github/stars/chenhuiyu/crewline?style=flat)](https://github.com/chenhuiyu/crewline/stargazers)
+
 **Live demo:** https://chenhuiyu.github.io/crewline/ · **Runs with zero setup** — no account, no API key required.
 
 Crewline coordinates a crew of five agents to research a question and produce a **cited, verified brief**:
