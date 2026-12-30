@@ -16,6 +16,14 @@ Crewline coordinates a crew of five agents to research a question and produce a 
 
 Every step — agent handoffs, tool calls, retries, guardrail decisions — is recorded in a structured **execution trace** you can watch live in the UI or read in the terminal.
 
+![Crewline   /   Where the citations come from](docs/workflow-overview.svg)
+
+## Inspect a brief
+
+[Open the demo](https://chenhuiyu.github.io/crewline/) or [run locally](#run-it). Pick one claim and follow its citation back to the source excerpt. Then open the execution trace and compare the draft with what survived verification. A useful check is whether a missing source is disclosed in the final report.
+
+[Execution modes](#two-modes) · [Failure handling](#failure-handling-explicitly) · [Dependencies and disclosure](#disclosure)
+
 ## Why this design
 
 Most "multi-agent" demos are a single prompt with extra steps. Crewline is built around the parts that make agent systems fail in production:
