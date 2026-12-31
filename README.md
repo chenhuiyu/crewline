@@ -4,7 +4,11 @@
 
 **Live demo:** https://chenhuiyu.github.io/crewline/ · **Runs with zero setup** — no account, no API key required.
 
-Crewline coordinates a crew of five agents to research a question and produce a **cited, verified brief**:
+**Can you trace a sentence in a research brief back to its source?** Crewline records planning, parallel searches, analysis, verification and editing. The [hosted demo](https://chenhuiyu.github.io/crewline/) uses template planning and extractive analysis by default. The optional model-backed mode changes how questions and findings are written.
+
+Try a question with a date, such as “When did the first crewed Moon landing occur?” Compare the cited date with the event it describes. Launch, landing and return are different events, even when a source mentions all three.
+
+Five roles appear in the trace.
 
 | Agent | Role |
 |---|---|
