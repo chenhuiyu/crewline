@@ -124,3 +124,7 @@ Built during the Zyrelyx Global AI Hackathon window (Dec 2026). Third-party comp
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+[Project map · 项目地图](https://github.com/chenhuiyu/chenhuiyu.github.io#项目地图--project-map) · [Build an agent](https://github.com/chenhuiyu/agent-engineering-from-scratch) · [Physics problems](https://github.com/chenhuiyu/ple-triad-harness)
